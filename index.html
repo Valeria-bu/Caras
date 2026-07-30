@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caras | Tu próxima aventura</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <a class="brand" href="#">Caras</a>
+        <a class="nav-link" href="#subscribe">Suscríbete</a>
+      </nav>
+
+      <div class="hero-content">
+        <div>
+          <p class="eyebrow">Experiencias inspiradoras</p>
+          <h1>Diseña tu próximo viaje con estilo</h1>
+          <p class="hero-text">
+            Descubre destinos únicos y recibe consejos exclusivos para que cada escapada sea inolvidable.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#subscribe">Unirme ahora</a>
+            <a class="button secondary" href="#features">Ver más</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h2>Qué recibirás</h2>
+          <ul>
+            <li>Guías mensuales de viaje</li>
+            <li>Descuentos especiales</li>
+            <li>Tips locales y recomendaciones</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="features" class="features">
+        <article class="feature-card">
+          <h3>Viajes personalizados</h3>
+          <p>Encuentra experiencias alineadas con tus gustos y tiempo disponible.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Comunidad activa</h3>
+          <p>Comparte ideas y conecta con otros apasionados por explorar.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Ofertas exclusivas</h3>
+          <p>Accede a promociones y contenido premium antes que nadie.</p>
+        </article>
+      </section>
+
+      <section id="subscribe" class="subscribe-section">
+        <div class="section-heading">
+          <p class="eyebrow">Suscríbete</p>
+          <h2>Recibe inspiración cada semana</h2>
+          <p>Completa tus datos y comienza a vivir nuevas experiencias.</p>
+        </div>
+
+        <form id="subscriptionForm" novalidate>
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" />
+            <span class="error-message" id="nameError" aria-live="polite"></span>
+          </label>
+
+          <label class="field">
+            <span>Correo electrónico</span>
+            <input type="email" id="email" name="email" placeholder="tu@email.com" />
+            <span class="error-message" id="emailError" aria-live="polite"></span>
+          </label>
+
+          <button class="button primary submit-button" type="submit">Suscribirme</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
