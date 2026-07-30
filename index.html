@@ -3,61 +3,62 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Landing page elegante para descubrir experiencias de viaje y suscribirte con validación interactiva." />
     <title>Caras | Tu próxima aventura</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <header class="hero">
-      <nav class="nav">
+      <nav class="nav container">
         <a class="brand" href="#">Caras</a>
         <a class="nav-link" href="#subscribe">Suscríbete</a>
       </nav>
 
-      <div class="hero-content">
-        <div>
+      <div class="hero-content container">
+        <div class="hero-copy">
           <p class="eyebrow">Experiencias inspiradoras</p>
           <h1>Diseña tu próximo viaje con estilo</h1>
           <p class="hero-text">
-            Descubre destinos únicos y recibe consejos exclusivos para que cada escapada sea inolvidable.
+            Descubre destinos únicos, consejos locales y ofertas exclusivas para que cada escapada se sienta especial.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="#subscribe">Unirme ahora</a>
-            <a class="button secondary" href="#features">Ver más</a>
+            <a class="button secondary" href="#features">Explorar</a>
           </div>
         </div>
 
-        <div class="hero-card">
-          <h2>Qué recibirás</h2>
+        <aside class="hero-card">
+          <p class="hero-card-label">Lo que recibirás</p>
           <ul>
             <li>Guías mensuales de viaje</li>
-            <li>Descuentos especiales</li>
+            <li>Descuentos exclusivos</li>
             <li>Tips locales y recomendaciones</li>
           </ul>
-        </div>
+        </aside>
       </div>
     </header>
 
     <main>
-      <section id="features" class="features">
+      <section id="features" class="features container">
         <article class="feature-card">
           <h3>Viajes personalizados</h3>
-          <p>Encuentra experiencias alineadas con tus gustos y tiempo disponible.</p>
+          <p>Encuentra experiencias alineadas con tus gustos, tiempo y presupuesto.</p>
         </article>
         <article class="feature-card">
           <h3>Comunidad activa</h3>
-          <p>Comparte ideas y conecta con otros apasionados por explorar.</p>
+          <p>Comparte ideas y conecta con otros amantes de explorar nuevas culturas.</p>
         </article>
         <article class="feature-card">
           <h3>Ofertas exclusivas</h3>
-          <p>Accede a promociones y contenido premium antes que nadie.</p>
+          <p>Accede a promociones y contenidos premium antes que nadie.</p>
         </article>
       </section>
 
-      <section id="subscribe" class="subscribe-section">
+      <section id="subscribe" class="subscribe-section container">
         <div class="section-heading">
           <p class="eyebrow">Suscríbete</p>
           <h2>Recibe inspiración cada semana</h2>
-          <p>Completa tus datos y comienza a vivir nuevas experiencias.</p>
+          <p>Completa tus datos y descubre nuevas experiencias con una comunidad que vive para viajar.</p>
         </div>
 
         <form id="subscriptionForm" novalidate>
@@ -78,6 +79,10 @@
         </form>
       </section>
     </main>
+
+    <footer class="footer">
+      <p>Caras © 2026 · Inspiración para cada viaje.</p>
+    </footer>
 
     <script src="script.js"></script>
   </body>

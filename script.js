@@ -6,11 +6,16 @@
   }
 
   root.SubscriptionForm = api;
+
 })(typeof window !== "undefined" ? window : globalThis, function () {
+
   function validateSubscriptionForm(values) {
+
     const errors = {};
+
     const name = (values.name || "").trim();
     const email = (values.email || "").trim();
+
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!name) {
@@ -28,40 +33,48 @@
       errors,
       successMessage:
         Object.keys(errors).length === 0
-          ? "¡Suscripción exitosa! Gracias por unirte."
-          : "Por favor corrige los errores antes de continuar."
+          ? "✅ ¡Suscripción exitosa! Gracias por unirte."
+          : "❌ Corrige los errores antes de continuar."
     };
   }
 
   function initSubscriptionForm(selector) {
-    const form = typeof selector === "string" ? document.querySelector(selector) : selector;
 
-    if (!form) {
-      return null;
-    }
+    const form =
+      typeof selector === "string"
+        ? document.querySelector(selector)
+        : selector;
+
+    if (!form) return null;
 
     const nameInput = form.querySelector("#name");
     const emailInput = form.querySelector("#email");
+
     const nameError = form.querySelector("#nameError");
     const emailError = form.querySelector("#emailError");
+
     const formMessage = form.querySelector("#formMessage");
+    const submitButton = form.querySelector("button");
 
     function clearMessages() {
-      if (nameError) {
-        nameError.textContent = "";
-      }
 
-      if (emailError) {
-        emailError.textContent = "";
-      }
+      if (nameError) nameError.textContent = "";
+      if (emailError) emailError.textContent = "";
 
       if (formMessage) {
         formMessage.textContent = "";
         formMessage.className = "form-message";
       }
+
+      [nameInput, emailInput].forEach((input) => {
+        if (input) {
+          input.classList.remove("error", "success");
+        }
+      });
     }
 
-    function renderMessages(errors, successMessage) {
+    function renderMessages(errors, message) {
+
       if (nameError) {
         nameError.textContent = errors.name || "";
       }
@@ -70,45 +83,77 @@
         emailError.textContent = errors.email || "";
       }
 
+      if (nameInput) {
+        nameInput.classList.toggle("error", !!errors.name);
+        nameInput.classList.toggle("success", !errors.name);
+      }
+
+      if (emailInput) {
+        emailInput.classList.toggle("error", !!errors.email);
+        emailInput.classList.toggle("success", !errors.email);
+      }
+
       if (formMessage) {
-        formMessage.textContent = successMessage;
-        formMessage.className = `form-message ${Object.keys(errors).length === 0 ? "success" : "error"}`;
+        formMessage.textContent = message;
+        formMessage.className =
+          `form-message ${Object.keys(errors).length === 0 ? "success" : "error"}`;
       }
     }
 
     form.addEventListener("submit", (event) => {
+
       event.preventDefault();
+
       clearMessages();
 
+      submitButton.disabled = true;
+
       const result = validateSubscriptionForm({
-        name: nameInput?.value ?? "",
-        email: emailInput?.value ?? ""
+        name: nameInput.value,
+        email: emailInput.value
       });
 
+      renderMessages(result.errors, result.successMessage);
+
       if (result.isValid) {
-        renderMessages({}, result.successMessage);
         form.reset();
-      } else {
-        renderMessages(result.errors, result.successMessage);
       }
+
+      setTimeout(() => {
+        submitButton.disabled = false;
+      }, 1000);
+
     });
 
     [nameInput, emailInput].forEach((input) => {
+
       if (input) {
         input.addEventListener("input", clearMessages);
       }
+
     });
 
-    return { form, validateSubscriptionForm };
+    return {
+      form,
+      validateSubscriptionForm
+    };
   }
 
   if (typeof document !== "undefined") {
+
     document.addEventListener("DOMContentLoaded", () => {
+
       if (typeof window !== "undefined") {
-        window.SubscriptionForm?.initSubscriptionForm("#subscriptionForm");
+        window.SubscriptionForm.initSubscriptionForm("#subscriptionForm");
       }
+
     });
+
   }
 
-  return { validateSubscriptionForm, initSubscriptionForm };
+  return {
+    validateSubscriptionForm,
+    initSubscriptionForm
+  };
+
 });
